@@ -1,0 +1,134 @@
+/* ============================================================
+   CarePlus Hospital — custom styles on top of Bootstrap 5
+   Theme: teal / blue hospital look. Mobile-first.
+   ============================================================ */
+
+:root {
+  --teal: #0d7d74;
+  --teal-dark: #0a5f59;
+  --teal-light: #e6f4f2;
+  --ink: #1f2937;
+}
+
+/* ---------- Brand colour helpers ---------- */
+.bg-teal { background-color: var(--teal) !important; }
+.btn-teal {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.btn-teal:hover, .btn-teal:focus {
+  background-color: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #fff;
+}
+.text-teal { color: var(--teal) !important; }
+
+body {
+  background-color: #f4f7f7;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Sidebar (desktop) ---------- */
+.sidebar {
+  background: linear-gradient(180deg, var(--teal) 0%, #0a5f59 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar .sidebar-brand { color: #fff; }
+.sidebar-nav .list-group-item {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 0.5rem;
+  margin-bottom: 2px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+}
+.sidebar-nav .list-group-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.sidebar-nav .list-group-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 600;
+}
+.sidebar-tools .btn-outline-light { text-align: left; }
+.sidebar-footer { margin-top: auto; }
+
+/* Offcanvas (mobile) version of the sidebar */
+@media (max-width: 991.98px) {
+  .sidebar {
+    position: fixed;
+    height: 100%;
+    min-height: 0;
+    width: 280px;
+  }
+  .sidebar .offcanvas-header { color: #fff; }
+}
+
+/* ---------- Cards & tables ---------- */
+.stat-card { border-radius: 0.75rem; }
+.stat-icon { font-size: 2rem; opacity: 0.85; }
+
+.card { border: 1px solid #e3ecec; border-radius: 0.75rem; }
+.card-header {
+  background: var(--teal-light);
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+
+/* Keep tables readable on phones: allow horizontal scroll + smaller text */
+.table-responsive { -webkit-overflow-scrolling: touch; }
+@media (max-width: 575.98px) {
+  .table { font-size: 0.875rem; }
+  .btn { font-size: 0.875rem; }
+}
+
+/* ---------- Doctor cards ---------- */
+.doctor-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.doctor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+.avatar-circle {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Badges for statuses ---------- */
+.badge-status-Scheduled { background-color: #0d6efd; }
+.badge-status-Completed { background-color: #198754; }
+.badge-status-Cancelled { background-color: #6c757d; }
+.badge-status-Paid { background-color: #198754; }
+.badge-status-Unpaid { background-color: #dc3545; }
+
+/* ---------- Toasts ---------- */
+.toast { min-width: 260px; }
+
+/* ---------- Print: only the bill prints ---------- */
+@media print {
+  body * { visibility: hidden !important; }
+  #printArea, #printArea * { visibility: visible !important; }
+  #printArea {
+    display: block !important;
+    position: absolute;
+    left: 0; top: 0; width: 100%;
+    padding: 24px;
+    color: #000;
+  }
+  #printArea table { width: 100%; border-collapse: collapse; }
+  #printArea th, #printArea td { border-bottom: 1px solid #ccc; padding: 6px 4px; text-align: left; }
+}
