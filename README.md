@@ -18,6 +18,10 @@ This is the modern web rebuild of the old C# WinForms app (which only managed Pa
 - **Data tools** — Export all data as a JSON backup, Import a JSON backup, Reset demo data (with confirm).
 - **User-friendly throughout** — Bootstrap toasts for every success/error, confirm modal before every delete, inline form validation, responsive tables that never overflow on mobile.
 
+## 📸 Screenshots
+
+![CarePlus Hospital dashboard](screenshots/dashboard.png)
+
 ## 📁 Files
 
 | File | What it is |
